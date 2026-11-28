@@ -125,6 +125,7 @@ export function ChatPanel({ open, onClose }: Props) {
     } catch (error) {
       console.error("[chat]", error);
       setNotice(FALLBACK);
+      haptic("error");
     } finally {
       setStreaming(null);
       setBusy(false);

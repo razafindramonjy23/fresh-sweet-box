@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section
       id="accueil"
-      className="shell-x grid grid-cols-1 items-center gap-[14px] pt-[43px] pb-[42px] sm:gap-[18px] sm:pt-[58px] sm:pb-[54px] lg:min-h-[clamp(600px,68vw,760px)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(38px,6.2vw,88px)] lg:py-[clamp(62px,7vw,96px)]"
+      className="shell-x grid grid-cols-1 items-center gap-[14px] pt-[43px] pb-[30px] sm:gap-[18px] sm:pt-[58px] sm:pb-[54px] lg:min-h-[clamp(600px,68vw,760px)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(38px,6.2vw,88px)] lg:py-[clamp(62px,7vw,96px)]"
     >
       <Stagger
         className="relative z-2 max-w-[650px] lg:max-w-[600px]"
@@ -80,9 +80,18 @@ export function HeroSection() {
 
         {/* Un seul appel à l'action principal : commander. Le second invite à
             parcourir, il reste en bouton secondaire. */}
-        <StaggerItem className="flex flex-wrap items-center gap-2.5 lg:gap-4">
-          <ArrowButton href={PHONE.href}>Appeler pour commander</ArrowButton>
-          <ArrowButton href="#carte" variant="ghost">
+        {/* Sur téléphone : deux boutons pleine largeur, empilés et de même
+            gabarit. Côte à côte, ils passaient à la ligne avec deux largeurs
+            différentes, ce qui se lisait comme un accident de mise en page. */}
+        <StaggerItem className="flex flex-wrap items-center gap-2.5 max-sm:flex-col max-sm:items-stretch lg:gap-4">
+          <ArrowButton href={PHONE.href} className="max-sm:justify-between">
+            Appeler pour commander
+          </ArrowButton>
+          <ArrowButton
+            href="#carte"
+            variant="ghost"
+            className="max-sm:justify-center"
+          >
             Voir la carte
           </ArrowButton>
         </StaggerItem>

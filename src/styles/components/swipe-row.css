@@ -1,0 +1,75 @@
+/* Rangées à balayer (mobile) ----------------------------------------------
+   Sous 768 px, les grilles de la carte et des avis deviennent une rangée
+   horizontale aimantée : une carte et demie visible, la suivante dépasse au
+   bord droit pour inviter au geste. Pas de JavaScript pour le défilement —
+   `SwipeDots` ne fait qu'afficher la position.
+
+   La rangée déborde dans les gouttières (marge négative) puis les rend en
+   remplissage : les cartes partent du bord du texte mais glissent jusqu'au
+   bord de l'écran, au lieu d'être coupées net à 20 px de lui.
+   -------------------------------------------------------------------------- */
+.swipe-dots {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .swipe-row {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--gutter));
+    /* Haut et bas : la place de l'ombre et du soulèvement des cartes, que
+       `overflow` rognerait sinon. */
+    padding: 8px var(--gutter) 26px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe-row > * {
+    flex: 0 0 min(84%, 340px);
+    scroll-snap-align: start;
+  }
+
+  .swipe-dots {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: -12px;
+  }
+
+  /* Cible de 28 px pour un point de 8 : on vise le point sans le viser. */
+  .swipe-dots__dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .swipe-dots__dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(51 75 55 / 22%);
+    transition:
+      width 0.3s var(--ease-brand),
+      background 0.3s;
+  }
+
+  .swipe-dots__dot[aria-current]::before {
+    width: 22px;
+    background: var(--berry);
+  }
+}

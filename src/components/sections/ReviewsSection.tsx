@@ -5,6 +5,7 @@ import {
 import { Reveal, Stagger, StaggerItem, WordReveal } from "@/components/motion";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { StarRating } from "@/components/ui/StarRating";
+import { SwipeDots } from "@/components/ui/SwipeDots";
 import { FACEBOOK, REVIEWS } from "@/content";
 
 /*
@@ -118,13 +119,15 @@ export function ReviewsSection() {
       </Stagger>
 
       <Stagger
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3"
+        id="avis-rangee"
+        className="swipe-row grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3"
         gap={0.1}
       >
         {REVIEWS.map((review) => (
           <ReviewCard key={review.name} review={review} />
         ))}
       </Stagger>
+      <SwipeDots target="avis-rangee" count={REVIEWS.length} label="Avis" />
 
       {/* Les avis affichés viennent de Facebook et d'Instagram : la section se
           termine donc là où le prochain sera écrit. Lien externe, donc

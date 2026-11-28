@@ -4,6 +4,7 @@ import {
 } from "@/components/decor/FloatingFruits";
 import { Stagger, StaggerItem, WordReveal } from "@/components/motion";
 import { MenuCard } from "@/components/menu/MenuCard";
+import { SwipeDots } from "@/components/ui/SwipeDots";
 import { MENU_ITEMS } from "@/content";
 
 /* Aux bords de la section, à moitié hors champ : ils dépassent des marges
@@ -93,14 +94,22 @@ export function MenuSection() {
         </StaggerItem>
       </Stagger>
 
+      {/* Grille au-delà de 767 px, rangée à balayer en dessous
+          (voir `styles/components/swipe-row.css`). */}
       <Stagger
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
+        id="carte-rangee"
+        className="swipe-row grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
         gap={0.1}
       >
         {MENU_ITEMS.map((item) => (
           <MenuCard key={item.title} item={item} />
         ))}
       </Stagger>
+      <SwipeDots
+        target="carte-rangee"
+        count={MENU_ITEMS.length}
+        label="Carte"
+      />
     </section>
   );
 }

@@ -94,7 +94,7 @@ export function ContactSection() {
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
                 className={[
-                  "group flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors duration-200",
+                  "group flex items-center gap-3.5 rounded-2xl px-4 py-4 transition-colors duration-200 sm:gap-4 sm:px-5",
                   action.primary
                     ? "bg-berry text-white hover:bg-[#e2609a]"
                     : "bg-cream/8 text-cream hover:bg-cream/15",
@@ -102,7 +102,7 @@ export function ContactSection() {
               >
                 <span
                   className={[
-                    "grid size-11 flex-none place-items-center rounded-full",
+                    "grid size-10 flex-none place-items-center rounded-full sm:size-11",
                     action.primary ? "bg-white/18" : "bg-cream/10",
                   ].join(" ")}
                 >
@@ -126,11 +126,15 @@ export function ContactSection() {
                   </span>
                 </span>
 
+                {/* Masquée sur téléphone : la carte entière est la cible, et
+                    la place rendue garde le libellé sur une seule ligne. */}
+                {/* Le masquage est sur l'enveloppe : `.hover-arrow`, écrite à
+                    la main, imposerait son propre `display` à la flèche. */}
                 <span
                   aria-hidden="true"
-                  className="hover-arrow ml-auto flex-none text-xl"
+                  className="ml-auto flex-none text-xl max-sm:hidden"
                 >
-                  →
+                  <span className="hover-arrow">→</span>
                 </span>
               </a>
             </StaggerItem>

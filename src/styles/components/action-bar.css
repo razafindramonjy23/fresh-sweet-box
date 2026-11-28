@@ -44,10 +44,59 @@
   color: var(--berry);
 }
 
+/* Dock flottant (téléphone et tablette) ----------------------------------
+   Plutôt qu'une bande collée au bord, une pilule détachée de l'écran : elle
+   laisse respirer le contenu dessous et laisse la place, à droite, au bouton
+   rond de l'assistant, aligné sur elle. Les deux forment un seul dock.
+
+     [ (📞 Appeler) |  Instagram ]  (💬)
+     ←— 12 px —→                ←8→←60→←12→
+   -------------------------------------------------------------------------- */
 @media (max-width: 850px) {
-  /* Le dernier bloc du pied de page ne doit jamais passer sous la barre. */
+  .action-bar {
+    right: calc(12px + var(--dock-size) + 8px);
+    bottom: var(--dock-bottom);
+    left: 12px;
+    gap: 4px;
+    padding: 5px;
+    background: rgb(255 254 250 / 92%);
+    border: 1px solid rgb(51 75 55 / 8%);
+    border-radius: 999px;
+    box-shadow: 0 14px 34px rgb(40 56 43 / 18%);
+    backdrop-filter: blur(14px);
+  }
+
+  .action-bar__item {
+    min-height: calc(var(--dock-size) - 12px);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 15px;
+  }
+
+  .action-bar__item + .action-bar__item {
+    border-left: 0;
+  }
+
+  /* L'appel est l'action qui compte : aplat plein, le reste en retrait.
+     Framboise foncée : le blanc y tient 5,46:1 à 15 px. */
+  .action-bar__item:first-child {
+    background: var(--berry-text);
+    color: #fff;
+    box-shadow: 0 6px 16px rgb(187 54 105 / 28%);
+  }
+
+  .action-bar__item:first-child .footer-icon {
+    color: #fff;
+  }
+
+  .action-bar__item:first-child:active {
+    background: var(--deep);
+  }
+
+  /* Le dernier bloc du pied de page ne doit jamais passer sous le dock. */
   body {
-    padding-bottom: 52px;
+    padding-bottom: calc(var(--dock-size) + 24px);
   }
 }
 

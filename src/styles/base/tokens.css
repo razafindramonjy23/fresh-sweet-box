@@ -34,4 +34,8 @@
   /* Grille : une seule mesure pour toute la page. */
   --measure: var(--container-measure);
   --gutter: clamp(20px, 5.4vw, 78px);
+
+  /* Dock mobile : barre d'action + bouton de l'assistant, même hauteur. */
+  --dock-size: 58px;
+  --dock-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }

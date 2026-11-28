@@ -45,7 +45,8 @@ export function ActionBar() {
               key={action.label}
               className="action-bar__item"
               href={action.href}
-              data-haptic="impact"
+              /* Seul l'appel vibre fort : c'est l'action que la barre sert. */
+              data-haptic={action.href.startsWith("tel:") ? "impact" : "tap"}
               data-press=""
               {...(action.external
                 ? { target: "_blank", rel: "noopener noreferrer" }

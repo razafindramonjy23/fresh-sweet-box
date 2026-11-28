@@ -237,31 +237,28 @@
 }
 
 @media (max-width: 850px) {
-  /* La barre d'action occupe les 52 derniers pixels de l'écran. */
+  /* Bouton rond, au bout du dock : même hauteur et même ligne de base que
+     la barre d'action (voir `action-bar.css`). Le libellé disparaît, la
+     bulle suffit et le bouton ne mange plus la largeur de la barre. */
   .chat-launcher {
-    right: 16px;
-    bottom: calc(52px + 14px + env(safe-area-inset-bottom, 0px));
-    padding: 0 16px;
+    right: 12px;
+    bottom: var(--dock-bottom);
+    width: var(--dock-size);
+    min-height: var(--dock-size);
+    padding: 0;
+    justify-content: center;
+    box-shadow: 0 14px 34px rgb(40 56 43 / 26%);
+  }
+
+  .chat-launcher__label {
+    display: none;
   }
 
   .chat-panel {
     right: 12px;
     left: 12px;
-    bottom: calc(52px + 78px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--dock-bottom) + var(--dock-size) + 12px);
     width: auto;
-    max-height: min(70vh, calc(100vh - 220px));
-  }
-}
-
-@media (max-width: 420px) {
-  /* Sous cette largeur, le libellé pousse le bouton contre le bord. */
-  .chat-launcher__label {
-    display: none;
-  }
-
-  .chat-launcher {
-    padding: 0;
-    width: 52px;
-    justify-content: center;
+    max-height: min(70vh, calc(100dvh - 200px));
   }
 }

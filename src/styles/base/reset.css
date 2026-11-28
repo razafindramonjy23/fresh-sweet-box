@@ -37,9 +37,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Dans `@layer base` : hors couche, cette règle l'emportait sur tous les
+   utilitaires Tailwind (`text-white`…) posés sur un lien — le libellé du
+   bouton framboise du hero sortait en vert foncé, à 2,5:1 de contraste. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 :focus-visible {

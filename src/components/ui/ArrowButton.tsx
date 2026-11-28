@@ -77,8 +77,15 @@ export function ArrowButton({
     <a
       className={cn(VARIANT[variant], className)}
       href={href}
-      /* Appeler est l'action qui compte le plus : vibration plus marquée. */
-      data-haptic={href.startsWith("tel:") ? "impact" : "tap"}
+      /* Appeler : vibration marquée. Une ancre (`#carte`…) ne fait que
+         défiler la page : pas de vibration. Le reste : un tap léger. */
+      data-haptic={
+        href.startsWith("tel:")
+          ? "impact"
+          : href.startsWith("#")
+            ? undefined
+            : "tap"
+      }
       data-magnetic=""
       data-press=""
     >

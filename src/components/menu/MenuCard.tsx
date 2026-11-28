@@ -80,7 +80,6 @@ export function MenuCard({ item }: { item: MenuItem }) {
             seule n'annonçait pas sa destination hors lecteur d'écran. */}
         <a
           href="#contact"
-          data-haptic="tap"
           data-press=""
           className="group/cta mt-6 inline-flex w-fit items-center gap-2.5 rounded-full bg-paper px-5 py-3 text-[13px] font-semibold text-deep transition-colors duration-200 hover:bg-white"
         >

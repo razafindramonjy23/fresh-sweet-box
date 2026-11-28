@@ -22,14 +22,23 @@
  *
  * Très courts à dessein : au-delà de ~20 ms une vibration cesse d'être un
  * « tic » et devient un bourdonnement agaçant.
+ *
+ * Règle d'emploi : on vibre quand le geste a une conséquence (appeler,
+ * ouvrir quelque chose, quitter le site, confirmer), jamais pour une simple
+ * ancre qui fait défiler la page — l'animation suffit. Une vibration posée
+ * partout ne signale plus rien.
  */
 export const HAPTIC_PATTERNS = {
-  /** Tap ordinaire : lien, bouton. */
+  /** Cran : une carte du carrousel se cale sous le doigt. */
+  tick: 5,
+  /** Tap ordinaire : ouvrir le menu, l'assistant, un réseau social. */
   tap: 8,
-  /** Action principale : appeler, commander. */
+  /** Action principale : appeler. Réservée à elle seule. */
   impact: 14,
   /** Confirmation : réponse reçue, envoi réussi. */
   success: [10, 50, 14],
+  /** Échec : deux impulsions sèches, qui ne se confondent pas avec `success`. */
+  error: [16, 60, 16],
 } as const satisfies Record<string, number | readonly number[]>;
 
 export type HapticKind = keyof typeof HAPTIC_PATTERNS;
