@@ -6,3 +6,4 @@ export { OPENING_HOURS } from "./hours";
 export { QUICK_ACTIONS } from "./actions";
 export { HERO_DECOR, type HeroDecor } from "./hero";
 export { REVIEWS } from "./reviews";
+export { GALLERY } from "./gallery";

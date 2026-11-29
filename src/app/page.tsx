@@ -1,5 +1,6 @@
 import {
   ContactSection,
+  GallerySection,
   HeroSection,
   MenuSection,
   ReviewsSection,
@@ -20,6 +21,7 @@ export default function HomePage() {
       <TickerSection />
       <MenuSection />
       <StorySection />
+      <GallerySection />
       <ReviewsSection />
       <ContactSection />
     </>

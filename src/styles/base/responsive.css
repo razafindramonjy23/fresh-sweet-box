@@ -69,14 +69,10 @@
     gap: 34px;
   }
 
-  /* Pleine largeur, le portrait 4/5 serait démesuré : on passe au carré,
-     recadré vers le bas pour garder le bol dans le champ. */
+  /* Pleine largeur, le portrait 4/5 serait démesuré : on passe au carré.
+     La composition est centrée sur l'enseigne, le cadrage reste au milieu. */
   .story-photo {
     aspect-ratio: 1 / 1;
-  }
-
-  .story-photo-shift img {
-    object-position: center 62%;
   }
 
   .story-copy {

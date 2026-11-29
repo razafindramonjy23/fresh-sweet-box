@@ -25,6 +25,7 @@
 
   --card-salad: var(--color-card-salad);
   --card-juice: var(--color-card-juice);
+  --card-fruit: var(--color-card-fruit);
 
   --font-display: var(--font-poppins, "Avenir Next"), system-ui, sans-serif;
   --font-sans:

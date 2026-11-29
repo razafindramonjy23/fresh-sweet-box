@@ -9,8 +9,9 @@ export const NAV_LINKS: NavLink[] = [
 
 /** Colonne « La carte » du pied de page. */
 export const FOOTER_LINKS: NavLink[] = [
-  { href: "#carte", label: "Salades & bols de fruits" },
+  { href: "#carte", label: "Salades composées" },
+  { href: "#carte", label: "Bols & gobelets de fruits" },
   { href: "#carte", label: "Jus & milkshakes" },
-  { href: "#carte", label: "Dessert" },
+  { href: "#carte", label: "Desserts" },
   { href: "#esprit", label: "Notre esprit" },
 ];

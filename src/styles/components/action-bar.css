@@ -95,8 +95,11 @@
   }
 
   /* Le dernier bloc du pied de page ne doit jamais passer sous le dock. */
+  /* `--dock-bottom` inclut la zone de geste de l'iPhone : sans elle, le
+     dock recouvrait le bas de la page — justement là où se posent les
+     fruits du pied de page. 12 px d'air au-dessus du dock. */
   body {
-    padding-bottom: calc(var(--dock-size) + 24px);
+    padding-bottom: calc(var(--dock-bottom) + var(--dock-size) + 12px);
   }
 }
 

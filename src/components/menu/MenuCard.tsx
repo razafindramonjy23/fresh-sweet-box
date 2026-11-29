@@ -12,6 +12,7 @@ import type { MenuItem, MenuTheme } from "@/types";
  */
 const THEME: Record<MenuTheme, string> = {
   salad: "bg-card-salad",
+  fruit: "bg-card-fruit",
   juice: "bg-card-juice",
 };
 

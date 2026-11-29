@@ -1,5 +1,5 @@
 /** Habillage coloré de la carte, porté par une classe CSS (table `THEME` dans `MenuCard`). */
-export type MenuTheme = "salad" | "juice";
+export type MenuTheme = "salad" | "fruit" | "juice";
 
 /**
  * Une entrée de la grille « Les envies du jour ».

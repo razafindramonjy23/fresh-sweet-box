@@ -18,8 +18,8 @@ export function StorySection() {
         <MaskReveal className="story-photo">
           <Parallax className="story-photo-shift" distance={22}>
             <Image
-              src="/images/bol-salade-fruits-detail.jpg"
-              alt="Gros plan du bol de fruits frais devant les collines, avec l'étiquette Fresh & Sweet Box"
+              src="/images/photos/gamme-sur-enseigne.jpg"
+              alt="Vue du dessus de toute la gamme posée sur l'enseigne Fresh & Sweet Box : salades composées, bols et gobelets de fruits frais"
               fill
               sizes="(max-width: 850px) 92vw, 45vw"
             />

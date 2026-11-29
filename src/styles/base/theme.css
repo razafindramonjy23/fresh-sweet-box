@@ -41,6 +41,8 @@
   /* Fonds pastel des cartes de la carte */
   --color-card-salad: #e5ecd9;
   --color-card-juice: #f8e0e9;
+  /* Pêche pâle : le vert de marque à 85 % y tient 5,6:1. */
+  --color-card-fruit: #fbe6d6;
 
   /* Typographie : Poppins pour les titres, DM Sans pour le texte. Les deux
      polices sont chargées par `next/font` (voir `src/app/layout.tsx`), qui
